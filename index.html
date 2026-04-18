@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvet Brew Café</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:'Poppins',sans-serif;background:#0d0d0d;color:#fff;scroll-behavior:smooth;}
+
+/* NAVBAR */
+header {
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+padding:15px 40px;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(12px);
+z-index:1000;
+}
+header h2 {color:#ff7a00;}
+nav a {
+color:#fff;
+margin-left:20px;
+text-decoration:none;
+transition:0.3s;
+}
+nav a:hover {color:#ff7a00;}
+
+/* HERO */
+.hero {
+height:100vh;
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url('https://images.unsplash.com/photo-1509042239860-f550ce710b93') center/cover;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+.hero h1 {font-size:60px;animation:fadeUp 1s ease;}
+.hero p {opacity:0.8;margin-top:10px;animation:fadeUp 1.5s ease;}
+.btn {
+margin-top:20px;
+padding:14px 30px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff7a00,#ff3c00);
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+.btn:hover {transform:scale(1.1);}
+
+/* SECTIONS */
+.section {padding:100px 40px;text-align:center;}
+.cards {display:flex;flex-wrap:wrap;justify-content:center;}
+.card {
+background:#1a1a1a;
+margin:15px;
+padding:25px;
+width:260px;
+border-radius:20px;
+transition:0.4s;
+opacity:0;
+transform:translateY(40px);
+}
+.card.show {opacity:1;transform:translateY(0);}
+.card:hover {transform:translateY(-10px);background:#222;}
+
+/* TESTIMONIALS */
+.testimonials {display:flex;flex-wrap:wrap;justify-content:center;}
+.testimonial {
+background:#141414;
+margin:15px;
+padding:20px;
+width:300px;
+border-radius:15px;
+font-size:14px;
+opacity:0;
+transform:translateY(40px);
+transition:0.4s;
+}
+.testimonial.show {opacity:1;transform:translateY(0);}
+
+/* CTA STRIP */
+.cta {
+background:linear-gradient(45deg,#ff7a00,#ff3c00);
+padding:40px;
+text-align:center;
+}
+.cta h2 {margin-bottom:10px;}
+
+/* MAP */
+iframe {border-radius:15px;margin-top:20px;}
+
+/* FLOAT BUTTONS */
+.whatsapp {
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+padding:15px 18px;
+border-radius:50%;
+color:white;
+text-decoration:none;
+font-size:20px;
+}
+.call {
+position:fixed;
+bottom:80px;
+right:20px;
+background:#ff7a00;
+padding:15px 18px;
+border-radius:50%;
+color:white;
+text-decoration:none;
+font-size:18px;
+}
+
+/* FOOTER */
+footer {padding:20px;text-align:center;background:#111;color:#777;}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+from {opacity:0;transform:translateY(20px);}
+to {opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Velvet Brew</h2>
+<nav>
+<a href="#home">Home</a>
+<a href="#menu">Menu</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Cozy Vibes. Premium Coffee.</h1>
+<p>Where every sip feels like luxury</p>
+<button class="btn">Order Now</button>
+</section>
+
+<section class="section" id="menu">
+<h2>Our Specialties</h2>
+<div class="cards">
+<div class="card">☕ Signature Coffee</div>
+<div class="card">🍰 Fresh Desserts</div>
+<div class="card">🥗 Healthy Meals</div>
+</div>
+</section>
+
+<section class="section" id="about">
+<h2>Why Choose Us</h2>
+<p>✔ Aesthetic ambience<br>✔ Fast service<br>✔ Premium quality<br>✔ Perfect hangout spot</p>
+</section>
+
+<section class="section">
+<h2>What Customers Say</h2>
+<div class="testimonials">
+<div class="testimonial">“Best coffee spot in town. Amazing vibe!”</div>
+<div class="testimonial">“Loved the ambience and quick service.”</div>
+<div class="testimonial">“Perfect place to chill and work.”</div>
+</div>
+</section>
+
+<section class="cta">
+<h2>Ready to Experience Velvet Brew?</h2>
+<p>Order now or visit us today</p>
+<button class="btn">Order on WhatsApp</button>
+</section>
+
+<section class="section" id="contact">
+<h2>Find Us</h2>
+<p>Karimpur, Punjab</p>
+<iframe src="https://www.google.com/maps?q=Karimpur,Punjab&output=embed" width="100%" height="300"></iframe>
+</section>
+
+<footer>
+<p>© 2026 Velvet Brew Café</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/919876543210" target="_blank">💬</a>
+<a class="call" href="tel:+919876543210">📞</a>
+
+<script>
+const reveal=document.querySelectorAll('.card, .testimonial');
+window.addEventListener('scroll',()=>{
+const trigger=window.innerHeight*0.85;
+reveal.forEach(el=>{
+const top=el.getBoundingClientRect().top;
+if(top<trigger){el.classList.add('show');}
+});
+});
+</script>
+
+</body>
+</html>
